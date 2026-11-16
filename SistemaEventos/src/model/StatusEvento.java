@@ -1,5 +1,7 @@
 package model;
 
-public class StatusEvento {
-
+public enum StatusEvento {
+	FUTURO,
+	EM_ANDAMENTO,
+	ENCERRADO
 }
