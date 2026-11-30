@@ -188,7 +188,7 @@ public class EventView {
 
 		String nome = lerTextoObrigatorio("Nome: ");
 		String email = solicitarEmailCadastro();
-		String telefone = lerTextoObrigatorio("Telefone: ");
+		String telefone = solicitarTelefoneCadastro();
 		String senha = lerTextoObrigatorio("Senha: ");
 
 		return new Usuario(nome, email, telefone, senha);
@@ -200,7 +200,7 @@ public class EventView {
 		System.out.println("\n===== CADASTRO DE ORGANIZADOR =====");
 		String nome = lerTextoObrigatorio("Nome: ");
 		String email = solicitarEmailCadastro();
-		String telefone = lerTextoObrigatorio("Telefone: ");
+		String telefone = solicitarTelefoneCadastro();
 		String senha = lerTextoObrigatorio("Senha: ");
 
 		return new Organizador(nome, email, telefone, senha);
@@ -209,22 +209,38 @@ public class EventView {
 	// Validação básica do e-mail durante o cadastro
 	private String solicitarEmailCadastro() {
 
-		while (true) {
-			String email = lerTextoObrigatorio("E-mail: ");
+	    while (true) {
 
-			int arroba = email.indexOf("@");
-			int ponto = email.lastIndexOf(".");
+	        String email = lerTextoObrigatorio("E-mail: ");
 
-			if (arroba > 0
-					&& ponto > arroba + 1
-					&& ponto < email.length() - 1
-					&& !email.contains(" ")) {
+	        String formatoEmail = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
 
-				return email;
-			}
+	        if (email.matches(formatoEmail)) {
+	            return email;
+	        }
 
-			System.out.println("E-mail inválido. Digite novamente.");
-		}
+	        System.out.println("E-mail inválido. Digite um endereço válido.");
+	    }
+	}
+	
+	// Validação básica do telefone durante o cadastro
+	private String solicitarTelefoneCadastro() {
+
+	    while (true) {
+
+	        String telefone =
+	                lerTextoObrigatorio("Telefone: ");
+
+	        String numeros = telefone.replaceAll("\\D", "");
+
+	        if (numeros.length() == 10 || numeros.length() == 11) {
+	            return telefone;
+	        }
+
+	        System.out.println(
+	                "Telefone inválido. Informe DDD e número (10 ou 11 dígitos)."
+	        );
+	    }
 	}
 
 	// Solicita o e-mail para login

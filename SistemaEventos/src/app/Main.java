@@ -27,7 +27,12 @@ public class Main {
 		} 
 		
 		catch (IllegalStateException e) {
-			System.out.println(e.getMessage());
+
+		    System.out.println(e.getMessage());
+
+		    System.out.println("\nDetalhes do erro:");
+
+		    e.printStackTrace();
 		}
 	}
 }

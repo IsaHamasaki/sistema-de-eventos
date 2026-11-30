@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 public abstract class Pessoa implements Serializable {
 	private static final long serialVersionUID = 1L;
-	
+
 	private int id;
 	private String nome;
 	private String email;
@@ -21,20 +21,33 @@ public abstract class Pessoa implements Serializable {
 
 	// Método para verificar os dados comuns
 	protected boolean validarDadosComuns() {
-		if (nome == null || nome.isBlank()
-				|| email == null || email.isBlank()
-				|| telefone == null || telefone.isBlank()
-				|| senha == null || senha.isBlank()) {
+		return nome != null && !nome.isBlank()
+				&& validarEmail()
+				&& validarTelefone()
+				&& senha != null && !senha.isBlank();
+	}
+
+	// Verifica o formato do e-mail
+	private boolean validarEmail() {
+		if (email == null || email.isBlank()) {
 			return false;
 		}
 
-		// Verificação básica do formato do e-mail
-		int arroba = email.indexOf("@");
-		int ponto = email.lastIndexOf(".");
+		String formatoEmail = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+		return email.matches(formatoEmail);
+	}
 
-		return arroba > 0
-				&& ponto > arroba + 1
-				&& ponto < email.length() - 1;
+	// Verifica a quantidade de números do telefone
+	private boolean validarTelefone() {
+		if (telefone == null || telefone.isBlank()) {
+			return false;
+		}
+
+		// Remove espaços, parênteses, traços e outros caracteres
+		String numeros = telefone.replaceAll("\\D", "");
+
+		// DDD + telefone fixo ou celular no Brasil
+		return numeros.length() == 10 || numeros.length() == 11;
 	}
 
 	// Método para verificar o login

@@ -1,7 +1,7 @@
 package model;
 
 public class Organizador extends Pessoa {
-	private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1743841825116586382L;
 
 	// Construtor
 	public Organizador(String nome, String email, String telefone, String senha) {

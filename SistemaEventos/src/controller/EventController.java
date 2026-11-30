@@ -1,6 +1,7 @@
 package controller;
 
 import model.EventModel;
+import model.StatusEvento;
 import model.Participacao;
 import model.ParticipacaoModel;
 import model.Evento;
@@ -10,7 +11,6 @@ import model.PessoaModel;
 import model.Usuario;
 import view.EventView;
 import java.io.IOException;
-import java.time.LocalDateTime;
 import java.util.List;
 
 public class EventController {
@@ -272,10 +272,20 @@ public class EventController {
 			return;
 		}
 
-		// Verifica se o evento ainda não começou
-		if (evento.getHorario() == null || !evento.getHorario().isAfter(LocalDateTime.now())) {
-			view.exibirMensagem("Não é possível participar de um evento que já começou.");
-			return;
+		// Verifica a situação atual do evento
+		StatusEvento situacao = evento.verificarStatus();
+
+		// Não permite participação em eventos encerrados
+		// ou sem horário de término informado
+		if (situacao == null ||
+		        situacao == StatusEvento.ENCERRADO) {
+
+		    view.exibirMensagem(
+		            "Não é possível participar deste evento, "
+		            + "pois ele já foi encerrado ou possui horário pendente."
+		    );
+
+		    return;
 		}
 
 		// Verifica se o usuário já confirmou presença
